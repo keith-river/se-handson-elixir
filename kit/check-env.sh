@@ -14,7 +14,7 @@ ver=$(elixir -e 'IO.puts(System.version())' 2>/dev/null)
 echo "     Elixir $ver / OTP $(erl -noshell -eval 'io:format("~s",[erlang:system_info(otp_release)]),halt().')"
 case "$ver" in 1.1[5-9].*|1.[2-9][0-9].*) ok "Elixir 1.15 以上" ;; *) bad "Elixir 1.15 以上が必要です（今は $ver）" ;; esac
 
-if elixir -e 'Mix.ensure_application!(:tools); true = Code.ensure_loaded?(:cover)' >/dev/null 2>&1; then
+if elixir -e 'true = Code.ensure_loaded?(:cover)' >/dev/null 2>&1; then
   ok "カバレッジ計測（cover）"
 else
   bad "カバレッジ計測（Erlang の tools/cover）が使えません"
