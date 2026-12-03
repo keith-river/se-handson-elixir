@@ -727,5 +727,5 @@ size,best_time
 - **Credo の指摘の中身が違う。** C 版は命名の短さ・未初期化変数が中心だったが、Elixir 版は `@moduledoc`・`@spec`・公開範囲が中心になる。「直す／見送る」を決める演習の形は同じにした。
 - **ツールが Hex（hex.pm）から Credo を取得する。** 事前準備でネットワークが必要になる点が、C 版（OS のパッケージ）と違う。
 - **バージョンによる出力の違い。** Elixir 1.19 以降ではカバレッジ表が罫線付き（`| Percentage | Module |`）に、1.20 では `mix test` の最終行が `1 test, 1 failure` から `Result: 0/1 passed` に変わる。件数・パーセンテージ・終了コードは同じである（`sample-logs/elixir-1.20.5-otp27/` に実ログがある）。コミットハッシュとテストの seed、実行時間は毎回変わる。
-- **動作確認の範囲。** 全工程を通して、手順書のログと件数・終了コードが一致することを確かめた環境は次のとおり：Linux（Elixir 1.18.4／OTP 25、1.20.5／OTP 27）、Debian 12（Elixir 1.18.6／OTP 27、sudo なしで導入）、macOS（Apple Silicon、Elixir 1.20.5／OTP 29）。**Windows（WSL）は未確認**である。事前に `check-env.sh` で確認してほしい。
+- **動作確認の範囲。** 全工程を通して、手順書のログと件数・終了コードが一致することを確かめた環境は次のとおり：Linux（Elixir 1.18.4／OTP 25、1.20.5／OTP 27）、Debian 12（Elixir 1.18.6／OTP 27、sudo なしで導入）、macOS（Apple Silicon、Elixir 1.20.5／OTP 29）、WSL（Elixir 1.19.7／OTP 28）。それでも環境差はありうるので、事前に `check-env.sh` で確認してほしい。
 - **Credo は実際の Hex から取得した版でも、ステップ3の出力（指摘の件数・文言・終了コード）が本資料のログと一致した**（Debian 12、macOS で確認）。

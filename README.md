@@ -13,7 +13,7 @@
 
 ## クイックスタート
 
-Elixir 1.15 以上（確認済み：Linux 1.18.4／OTP 25 と 1.20.5／OTP 27、Debian 12 1.18.6／OTP 27、macOS 1.20.5／OTP 29）を入れてから：
+Elixir 1.15 以上（確認済み：Linux 1.18.4／OTP 25 と 1.20.5／OTP 27、Debian 12 1.18.6／OTP 27、macOS 1.20.5／OTP 29、WSL 1.19.7／OTP 28）を入れてから：
 
 ```
 git clone https://github.com/<your-account>/se-handson-elixir.git ~/se-handson-elixir
@@ -35,7 +35,7 @@ sample-logs/      リハーサルで得た実ログ（Elixir 1.18.4 と 1.20.5�
 ## 既知の制限
 
 - 分岐カバレッジは出ません（Erlang `:cover` は行単位のみ）。
-- Linux、Debian 12、macOS で全工程の動作を確認済み。Windows(WSL) は未確認です。
+- Linux、Debian 12、macOS、WSL で全工程の動作を確認済みです。
 
 ## ライセンス
 
