@@ -16,7 +16,7 @@
 Elixir 1.15 以上（確認済み：Linux 1.18.4／OTP 25 と 1.20.5／OTP 27、Debian 12 1.18.6／OTP 27、macOS 1.20.5／OTP 29、WSL 1.19.7／OTP 28）を入れてから：
 
 ```
-git clone https://github.com/<your-account>/se-handson-elixir.git ~/se-handson-elixir
+git clone https://github.com/keith-river/se-handson-elixir.git ~/se-handson-elixir
 bash ~/se-handson-elixir/kit/check-env.sh      # 環境の点検（Hex と Credo の取得にネットワークが必要）
 ```
 
