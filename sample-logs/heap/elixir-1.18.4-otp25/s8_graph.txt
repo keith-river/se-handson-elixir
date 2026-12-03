@@ -1,0 +1,10 @@
+$ git log --oneline --graph --all --decorate
+* 425df6e (step7-random-bench) test: ランダムテスト（配列版・関数型版）とベンチマークを追加
+* 0b83c38 (HEAD -> main, step6-coverage) test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+* d3f61e0 (step5-fix) fix: 比較の向きを修正（降順→昇順）、リスト以外・短いリストを早期return
+* edd8cfc (step4-test) test: 最初のテストを追加（失敗する）
+* dd61b67 (step3-lint) refactor: credo の指摘に対応（@moduledoc、@spec、非公開関数化、パイプ）
+* 4eb6399 (step2-format) style: mix format を適用（整形のみ）
+* 526e67e (step1-draft) feat: ヒープソート粗削り版
+* 2058b71 chore: mix プロジェクト、.formatter.exs、.credo.exs、.gitignore を追加
+(終了コード: 0)

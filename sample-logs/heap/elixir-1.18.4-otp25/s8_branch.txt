@@ -1,0 +1,10 @@
+$ git branch -v
+* main               0b83c38 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step1-draft        526e67e feat: ヒープソート粗削り版
+  step2-format       4eb6399 style: mix format を適用（整形のみ）
+  step3-lint         dd61b67 refactor: credo の指摘に対応（@moduledoc、@spec、非公開関数化、パイプ）
+  step4-test         edd8cfc test: 最初のテストを追加（失敗する）
+  step5-fix          d3f61e0 fix: 比較の向きを修正（降順→昇順）、リスト以外・短いリストを早期return
+  step6-coverage     0b83c38 test: 未実行の経路を網羅するテストを追加（行カバレッジ100%）
+  step7-random-bench 425df6e test: ランダムテスト（配列版・関数型版）とベンチマークを追加
+(終了コード: 0)

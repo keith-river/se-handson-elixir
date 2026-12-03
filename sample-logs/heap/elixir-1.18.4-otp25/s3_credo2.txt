@@ -1,0 +1,19 @@
+$ mix credo
+Checking 2 source files ...
+
+  Refactoring opportunities                                                     
+┃ 
+┃ [F] → Variable "heap" was declared more than once.
+┃       lib/heap_sort.ex:11:5 #(HeapSort.sort)
+┃ [F] ↘ Consider using `cond` instead of `if/else`.
+┃       lib/heap_sort.ex:43:5 #(HeapSort.pick_child)
+┃ [F] ↘ Consider using `cond` instead of `if/else`.
+┃       lib/heap_sort.ex:35:5 #(HeapSort.sift_down)
+
+Please report incorrect results: https://github.com/rrrene/credo/issues
+
+Analysis took 0.1 seconds (0.05s to load, 0.07s running 104 checks on 2 files)
+10 mods/funs, found 3 refactoring opportunities.
+
+Use `mix credo explain` to explain issues, `mix credo --help` for options.
+(終了コード: 8)

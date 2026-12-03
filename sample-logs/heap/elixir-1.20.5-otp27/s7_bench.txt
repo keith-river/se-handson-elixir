@@ -1,0 +1,9 @@
+$ mix run bench/heap_bench.exs
+Compiling 1 file (.ex)
+Generated se_handson app
+size,array,functional
+1000,0.002344,0.000445
+10000,0.049877,0.007961
+100000,0.831445,0.137835
+200000,2.637060,0.352346
+(終了コード: 0)

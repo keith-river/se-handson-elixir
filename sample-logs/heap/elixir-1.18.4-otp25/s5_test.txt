@@ -1,0 +1,9 @@
+$ mix test
+Compiling 1 file (.ex)
+Generated se_handson app
+Running ExUnit with seed: 699850, max_cases: 4
+
+.
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+1 test, 0 failures
+(終了コード: 0)

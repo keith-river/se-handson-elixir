@@ -1,0 +1,28 @@
+$ mix test --trace --seed 0 --cover
+Cover compiling modules ...
+Running ExUnit with seed: 0, max_cases: 1
+
+
+HeapSortTest [test/heap_sort_test.exs]
+  * test sorted：昇順にそろったリストは、そのまま変わらない (1.8ms) [L#4]
+  * test reversed：逆順のリストが昇順になる (0.00ms) [L#8]
+  * test mixed：負数と重複を含むリストが昇順になる (0.01ms) [L#12]
+  * test two elements：要素が2個 (0.00ms) [L#16]
+  * test one element：要素が1個 (0.00ms) [L#20]
+  * test empty：空のリスト (0.00ms) [L#24]
+  * test nil：リストでない値は、そのまま返る（落ちない） (0.00ms) [L#28]
+
+Finished in 0.02 seconds (0.00s async, 0.02s sync)
+
+Result: 7 passed
+
+Generating cover results ...
+
+| Percentage | Module     |
+|------------|------------|
+|    100.00% | HeapSort   |
+|------------|------------|
+|    100.00% | Total      |
+
+Generated HTML coverage results in "cover" directory
+(終了コード: 0)

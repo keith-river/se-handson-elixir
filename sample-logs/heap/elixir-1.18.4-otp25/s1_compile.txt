@@ -1,0 +1,4 @@
+$ mix compile --force --warnings-as-errors
+Compiling 1 file (.ex)
+Generated se_handson app
+(終了コード: 0)

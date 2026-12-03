@@ -1,0 +1,22 @@
+$ mix test
+Compiling 1 file (.ex)
+Generated se_handson app
+Running ExUnit with seed: 650622, max_cases: 4
+
+
+
+  1) test 昇順にそろったリストは、そのまま変わらない (HeapSortTest)
+     test/heap_sort_test.exs:4
+     Assertion with == failed
+     code:  assert HeapSort.sort(input) == expect
+     left:  [5, 4, 3, 2, 1]
+     right: [1, 2, 3, 4, 5]
+     stacktrace:
+       test/heap_sort_test.exs:7: (test)
+
+
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+
+Result: 0/1 passed
+Failed: 1 test
+(終了コード: 2)

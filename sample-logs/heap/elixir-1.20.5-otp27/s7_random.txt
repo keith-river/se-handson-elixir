@@ -1,0 +1,12 @@
+$ mix test test/heap_sort_random_test.exs
+Compiling 1 file (.ex)
+Generated se_handson app
+Running ExUnit with seed: 501379, max_cases: 4
+
+HeapSortFunctional: trials = 10000, failures = 0
+.HeapSort: trials = 10000, failures = 0
+.
+Finished in 0.1 seconds (0.00s async, 0.1s sync)
+
+Result: 2 passed
+(終了コード: 0)

@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # ハンズオンの全工程（ステップ0〜7）を自動で再生し、同じブランチを作る。
-# 使い方: bash demo-auto.sh ~/se-handson-demo
+# 使い方: bash demo-auto.sh [題材] ~/se-handson-demo    （題材：bubble または heap。省略時は bubble）
 #   LOG_DIR=<dir> を指定すると、各コマンドの出力を <dir>/<タグ>.txt に保存する。
 #   DEPS_CMD='...' で依存の取得コマンドを差し替えられる（既定: mix deps.get && mix deps.compile）。
 #   STEP0_HOOK=<script> で、ステップ0の直後に作業ディレクトリに対して実行するスクリプトを指定できる。
-KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
+KITS="$(cd "$(dirname "$0")" && pwd)"
+TOPIC=bubble
+if [ -f "$KITS/${1:-}/topic.env" ]; then TOPIC="$1"; shift; fi
+KIT_DIR="$KITS/$TOPIC"
 export KIT_DIR
+. "$KIT_DIR/topic.env"
 W="${1:-$HOME/se-handson-demo}"
 DEPS_CMD="${DEPS_CMD:-mix deps.get && mix deps.compile}"
 
@@ -42,7 +46,7 @@ step "ステップ1：粗削り版"
 git switch -q -c step1-draft
 cp -r "$KIT_DIR"/step1/. .
 run s1_compile "mix compile --force --warnings-as-errors"
-git add -A && git commit -q -m "feat: バブルソート粗削り版"
+git add -A && git commit -q -m "$MSG1"
 
 step "ステップ2：フォーマッタ（mix format）"
 git switch -q -c step2-format
@@ -57,7 +61,7 @@ run s3_credo1 "mix credo"
 cp -r "$KIT_DIR"/step3/. .
 run s3_credo2 "mix credo"
 run s3_diff "git diff"
-git add -A && git commit -q -m "refactor: credo の指摘に対応（@moduledoc、@spec、非公開関数化）"
+git add -A && git commit -q -m "$MSG3"
 
 step "ステップ4：最初のテスト（失敗する）"
 git switch -q -c step4-test
@@ -77,14 +81,14 @@ git switch -q -c step6-coverage
 cp -r "$KIT_DIR"/step6/tools .
 run s6_cov1 "mix test --cover"
 quiet "mix test --cover --export-coverage default"
-run s6_lines1 "mix run --no-start tools/covlines.exs BubbleSort lib/bubble_sort.ex"
+run s6_lines1 "mix run --no-start tools/covlines.exs $MODULE $SRC"
 rm -rf cover
 cp -r "$KIT_DIR"/step6/test .
 run s6_stat "git diff --stat"
 run s6_cov2 "mix test --trace --seed 0 --cover"
 quiet "mix test --cover --export-coverage default"
-run s6_lines2 "mix run --no-start tools/covlines.exs BubbleSort lib/bubble_sort.ex"
-git add -A && git commit -q -m "test: 分岐を網羅するテストを追加（行カバレッジ100%）"
+run s6_lines2 "mix run --no-start tools/covlines.exs $MODULE $SRC"
+git add -A && git commit -q -m "$MSG6"
 
 git switch -q main
 git merge -q --ff-only step6-coverage
@@ -92,9 +96,9 @@ git merge -q --ff-only step6-coverage
 step "ステップ7：ランダムテストとベンチマーク"
 git switch -q -c step7-random-bench
 cp -r "$KIT_DIR"/step7/. .
-run s7_random "mix test test/bubble_sort_random_test.exs"
-run s7_bench "mix run bench/bubble_bench.exs"
-git add -A && git commit -q -m "test: ランダムテストとベンチマークを追加"
+run s7_random "mix test $RANDOM_TEST"
+run s7_bench "mix run $BENCH"
+git add -A && git commit -q -m "$MSG7"
 
 git switch -q main
 step "まとめ"

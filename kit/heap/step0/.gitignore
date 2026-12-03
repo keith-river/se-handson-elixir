@@ -1,0 +1,8 @@
+# mix が自動で作るもの（履歴に入れない）
+/_build/
+/cover/
+/deps/
+/doc/
+erl_crash.dump
+*.ez
+.elixir_ls/

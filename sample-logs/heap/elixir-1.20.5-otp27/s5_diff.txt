@@ -1,0 +1,35 @@
+$ git diff
+diff --git a/lib/heap_sort.ex b/lib/heap_sort.ex
+index 2940da8..3829b51 100644
+--- a/lib/heap_sort.ex
++++ b/lib/heap_sort.ex
+@@ -4,6 +4,10 @@ defmodule HeapSort do
+   """
+ 
+   @spec sort([number()]) :: [number()]
++  def sort(list) when not is_list(list) or length(list) < 2 do
++    list
++  end
++
+   def sort(list) do
+     n = length(list)
+     heap = :array.from_list(list)
+@@ -32,7 +36,7 @@ defmodule HeapSort do
+   defp sift_down(heap, i, n) do
+     child = pick_child(heap, 2 * i + 1, n)
+ 
+-    if :array.get(i, heap) > :array.get(child, heap) do
++    if :array.get(i, heap) < :array.get(child, heap) do
+       sift_down(swap(heap, i, child), child, n)
+     else
+       heap
+@@ -40,7 +44,7 @@ defmodule HeapSort do
+   end
+ 
+   defp pick_child(heap, left, n) do
+-    if left + 1 < n and :array.get(left + 1, heap) < :array.get(left, heap) do
++    if left + 1 < n and :array.get(left + 1, heap) > :array.get(left, heap) do
+       left + 1
+     else
+       left
+(終了コード: 0)

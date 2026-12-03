@@ -1,0 +1,46 @@
+$ mix credo
+Checking 2 source files ...
+
+  Code Readability                                                              
+┃ 
+┃ [R] ↗ Use a function call when a pipeline is only one function long.
+┃       lib/heap_sort.ex:31:28 #(HeapSort.sift_down)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:45:7 #(HeapSort.swap)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:37:7 #(HeapSort.pick_child)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:27:7 #(HeapSort.sift_down)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:23:7 #(HeapSort.sift_down)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:12:7 #(HeapSort.build)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:10:7 #(HeapSort.build)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:18:7 #(HeapSort.extract)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:16:7 #(HeapSort.extract)
+┃ [R] → Functions should have a @spec type specification.
+┃       lib/heap_sort.ex:2:7 #(HeapSort.sort)
+┃ [R] → Modules should have a @moduledoc tag.
+┃       lib/heap_sort.ex:1:11 #(HeapSort)
+
+  Refactoring opportunities                                                     
+┃ 
+┃ [F] → Pipe chain should start with a raw value.
+┃       lib/heap_sort.ex:31:28 #(HeapSort.sift_down)
+┃ [F] → Variable "heap" was declared more than once.
+┃       lib/heap_sort.ex:6:5 #(HeapSort.sort)
+┃ [F] ↘ Consider using `cond` instead of `if/else`.
+┃       lib/heap_sort.ex:38:5 #(HeapSort.pick_child)
+┃ [F] ↘ Consider using `cond` instead of `if/else`.
+┃       lib/heap_sort.ex:30:5 #(HeapSort.sift_down)
+
+Please report incorrect results: https://github.com/rrrene/credo/issues
+
+Analysis took 0.06 seconds (0.00s to load, 0.06s running 104 checks on 2 files)
+10 mods/funs, found 4 refactoring opportunities, 11 code readability issues.
+
+Use `mix credo explain` to explain issues, `mix credo --help` for options.
+(終了コード: 12)

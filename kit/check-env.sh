@@ -23,7 +23,7 @@ fi
 # Hex と依存パッケージ（credo）を先に用意しておく（ハンズオン中に待たないため）
 mix local.hex --if-missing --force >/dev/null 2>&1 && ok "Hex" || bad "Hex の導入に失敗（ネットワークを確認）"
 tmp=$(mktemp -d)
-cp -r "$KIT_DIR"/step0/. "$tmp"/
+cp -r "$KIT_DIR"/bubble/step0/. "$tmp"/
 if (cd "$tmp" && mix deps.get >/dev/null 2>&1 && mix deps.compile >/dev/null 2>&1); then
   ok "リンタ（credo）"
 else

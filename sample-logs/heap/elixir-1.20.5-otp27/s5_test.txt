@@ -1,0 +1,9 @@
+$ mix test
+Compiling 1 file (.ex)
+Running ExUnit with seed: 448632, max_cases: 4
+
+.
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+
+Result: 1 passed
+(終了コード: 0)

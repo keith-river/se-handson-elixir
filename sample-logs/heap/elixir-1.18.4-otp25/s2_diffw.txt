@@ -1,0 +1,31 @@
+$ git diff -w
+diff --git a/lib/heap_sort.ex b/lib/heap_sort.ex
+index 49e79c5..96c500f 100644
+--- a/lib/heap_sort.ex
++++ b/lib/heap_sort.ex
+@@ -8,11 +8,13 @@ heap = extract(heap, n - 1)
+   end
+ 
+   def build(heap, _n, i) when i < 0, do: heap
++
+   def build(heap, n, i) do
+     build(sift_down(heap, i, n), n, i - 1)
+   end
+ 
+   def extract(heap, last) when last < 1, do: heap
++
+   def extract(heap, last) do
+     heap = swap(heap, 0, last)
+     extract(sift_down(heap, 0, last), last - 1)
+@@ -21,8 +23,10 @@ end
+   def sift_down(heap, i, n) when 2 * i + 1 >= n do
+     heap
+   end
++
+   def sift_down(heap, i, n) do
+     child = pick_child(heap, 2 * i + 1, n)
++
+     if :array.get(i, heap) > :array.get(child, heap) do
+       swap(heap, i, child) |> sift_down(child, n)
+     else
+(終了コード: 0)

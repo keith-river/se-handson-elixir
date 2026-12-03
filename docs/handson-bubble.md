@@ -37,14 +37,14 @@
 
 ## 2. 事前準備（配布物と環境）
 
-このリポジトリの `kit/` が配布物である。
+このリポジトリの `kit/` が配布物である（バブルソート版は `kit/bubble/`）。
 
 |ファイル|内容|
 |-|-|
-|`kit/step0/`、`step1/`、`step3/`〜`step7/`|各ステップで使うファイル（`cp -r` で作業ディレクトリに重ねる。ステップ2は `mix format` を実行するだけなので、ファイルはない）|
+|`kit/bubble/step0/`、`step1/`、`step3/`〜`step7/`|各ステップで使うファイル（`cp -r` で作業ディレクトリに重ねる。ステップ2は `mix format` を実行するだけなので、ファイルはない）|
 |`kit/check-env.sh`|ツールがそろっているかの点検|
-|`kit/demo-auto.sh`|ハンズオン全工程を自動再生（リハーサル・非常用）|
-|`sample-logs/`|リハーサルで得た実行ログ（この資料に載せたものと同じ）|
+|`kit/demo-auto.sh`|ハンズオン全工程を自動再生（リハーサル・非常用）。`bash kit/demo-auto.sh bubble <出力先>`|
+|`sample-logs/bubble/`|リハーサルで得た実行ログ（この資料に載せたものと同じ）|
 
 ### Erlang/OTP と Elixir を入れる
 
@@ -76,7 +76,7 @@ git config --global user.email "you@example.com"
 話すこと：作業場所を固定する。ここにだけファイルを置き、変更の履歴を git に残す。ビルドで自動的にできる `_build/` や `deps/` は `.gitignore` に書いて、履歴に入れない。
 
 ```
-export KIT_DIR=~/se-handson-elixir/kit
+export KIT_DIR=~/se-handson-elixir/kit/bubble
 mkdir ~/se-handson && cd ~/se-handson
 git init -b main
 cp -r $KIT_DIR/step0/. .
@@ -710,7 +710,7 @@ size,best_time
   ```
 - どうしても進まない場合や、デモを一気に見せたい場合は、自動再生を使う（完成版のリポジトリが全ブランチ入りでできる）：
   ```
-  bash ~/se-handson-elixir/kit/demo-auto.sh ~/se-handson-demo
+  bash ~/se-handson-elixir/kit/demo-auto.sh bubble ~/se-handson-demo
   ```
   新しいディレクトリを作り、ステップ0〜7をすべて自動で実行して、同じブランチを作る。
 - `Author identity unknown` と出てコミットできない：`git config --global user.name "名前"` と `git config --global user.email "you@example.com"` を設定する。自動再生は、既存の出力先があると中断するので、`rm -rf ~/se-handson-demo` してからやり直す。
@@ -726,6 +726,6 @@ size,best_time
 - **インデントの規約は固定。** `mix format` はインデントを2スペースに固定するので、C 版の「インデント4」に当たる設定は、行の長さ（`line_length: 80`）だけである。
 - **Credo の指摘の中身が違う。** C 版は命名の短さ・未初期化変数が中心だったが、Elixir 版は `@moduledoc`・`@spec`・公開範囲が中心になる。「直す／見送る」を決める演習の形は同じにした。
 - **ツールが Hex（hex.pm）から Credo を取得する。** 事前準備でネットワークが必要になる点が、C 版（OS のパッケージ）と違う。
-- **バージョンによる出力の違い。** Elixir 1.19 以降ではカバレッジ表が罫線付き（`| Percentage | Module |`）に、1.20 では `mix test` の最終行が `1 test, 1 failure` から `Result: 0/1 passed` に変わる。件数・パーセンテージ・終了コードは同じである（`sample-logs/elixir-1.20.5-otp27/` に実ログがある）。コミットハッシュとテストの seed、実行時間は毎回変わる。
+- **バージョンによる出力の違い。** Elixir 1.19 以降ではカバレッジ表が罫線付き（`| Percentage | Module |`）に、1.20 では `mix test` の最終行が `1 test, 1 failure` から `Result: 0/1 passed` に変わる。件数・パーセンテージ・終了コードは同じである（`sample-logs/bubble/elixir-1.20.5-otp27/` に実ログがある）。コミットハッシュとテストの seed、実行時間は毎回変わる。
 - **動作確認の範囲。** 全工程を通して、手順書のログと件数・終了コードが一致することを確かめた環境は次のとおり：Linux（Elixir 1.18.4／OTP 25、1.20.5／OTP 27）、Debian 12（Elixir 1.18.6／OTP 27、sudo なしで導入）、macOS（Apple Silicon、Elixir 1.20.5／OTP 29）、WSL（Elixir 1.19.7／OTP 28）。それでも環境差はありうるので、事前に `check-env.sh` で確認してほしい。
 - **Credo は実際の Hex から取得した版でも、ステップ3の出力（指摘の件数・文言・終了コード）が本資料のログと一致した**（Debian 12、macOS で確認）。

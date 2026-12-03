@@ -1,0 +1,3 @@
+$ git log --oneline
+2058b71 chore: mix プロジェクト、.formatter.exs、.credo.exs、.gitignore を追加
+(終了コード: 0)
