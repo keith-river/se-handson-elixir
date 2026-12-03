@@ -63,7 +63,7 @@ git config --global user.name  "あなたの名前"
 git config --global user.email "you@example.com"
 ```
 
-`check-env.sh` は Hex（パッケージマネージャ）の導入と、Credo の取得・コンパイルまで試す。**ネットワークが必要**なので、会場で初めて実行せず、事前に済ませる。最後に `準備完了` と出れば完了である。
+`check-env.sh` は Hex（パッケージマネージャ）の導入と、Credo の取得・コンパイルまで試す。**ネットワークが必要**なので、会場で初めて実行せず、事前に済ませる。git の `user.name`／`user.email` が設定されているかも点検する（未設定だと、コミットがすべて失敗する）。最後に `準備完了` と出れば完了である。
 
 **ロケール**：`warning: the VM is running with native name encoding of latin1` と出たら、ターミナルのロケールが UTF-8 でない。`export LANG=C.UTF-8`（Mac は `en_US.UTF-8`）を設定する。日本語のテスト名が文字化けする原因にもなる。
 
@@ -713,6 +713,7 @@ size,best_time
   bash ~/se-handson-elixir/kit/demo-auto.sh ~/se-handson-demo
   ```
   新しいディレクトリを作り、ステップ0〜7をすべて自動で実行して、同じブランチを作る。
+- `Author identity unknown` と出てコミットできない：`git config --global user.name "名前"` と `git config --global user.email "you@example.com"` を設定する。自動再生は、既存の出力先があると中断するので、`rm -rf ~/se-handson-demo` してからやり直す。
 - `mix deps.get` が止まる／失敗する：ネットワークを確認する。Hex の導入を聞かれたら `Y`（`mix local.hex --force` を先に実行しておく）。
 - 色付きの出力で見づらいとき：`NO_COLOR=1 mix credo` のように実行する。
 - `error: The following untracked working tree files would be overwritten` などと出たら、`git status` で状態を確認して、不要なファイルは消す。
@@ -725,6 +726,6 @@ size,best_time
 - **インデントの規約は固定。** `mix format` はインデントを2スペースに固定するので、C 版の「インデント4」に当たる設定は、行の長さ（`line_length: 80`）だけである。
 - **Credo の指摘の中身が違う。** C 版は命名の短さ・未初期化変数が中心だったが、Elixir 版は `@moduledoc`・`@spec`・公開範囲が中心になる。「直す／見送る」を決める演習の形は同じにした。
 - **ツールが Hex（hex.pm）から Credo を取得する。** 事前準備でネットワークが必要になる点が、C 版（OS のパッケージ）と違う。
-- **バージョンによる出力の違い。** Elixir 1.20（OTP 27）では、`mix test` の最終行が `1 test, 1 failure` から `Result: 0/1 passed` に、カバレッジ表が罫線付き（`| Percentage | Module |`）に変わる。件数・パーセンテージ・終了コードは同じである（`sample-logs/elixir-1.20.5-otp27/` に実ログがある）。コミットハッシュとテストの seed、実行時間は毎回変わる。
+- **バージョンによる出力の違い。** Elixir 1.19 以降ではカバレッジ表が罫線付き（`| Percentage | Module |`）に、1.20 では `mix test` の最終行が `1 test, 1 failure` から `Result: 0/1 passed` に変わる。件数・パーセンテージ・終了コードは同じである（`sample-logs/elixir-1.20.5-otp27/` に実ログがある）。コミットハッシュとテストの seed、実行時間は毎回変わる。
 - **動作確認の範囲。** 全工程を通して、手順書のログと件数・終了コードが一致することを確かめた環境は次のとおり：Linux（Elixir 1.18.4／OTP 25、1.20.5／OTP 27）、Debian 12（Elixir 1.18.6／OTP 27、sudo なしで導入）、macOS（Apple Silicon、Elixir 1.20.5／OTP 29）。**Windows（WSL）は未確認**である。事前に `check-env.sh` で確認してほしい。
 - **Credo は実際の Hex から取得した版でも、ステップ3の出力（指摘の件数・文言・終了コード）が本資料のログと一致した**（Debian 12、macOS で確認）。

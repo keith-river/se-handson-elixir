@@ -32,4 +32,11 @@ fi
 if (cd "$tmp" && mix format --check-formatted >/dev/null 2>&1); then ok "フォーマッタ（mix format）"; else bad "mix format が動きません"; fi
 rm -rf "$tmp"
 
+# git のコミット者情報（未設定だと、ハンズオンのコミットがすべて失敗する）
+if [ -n "$(git config --get user.name)" ] && [ -n "$(git config --get user.email)" ]; then
+  ok "git の user.name / user.email"
+else
+  bad "git の user.name / user.email が未設定（git config --global user.name \"名前\" と user.email を設定）"
+fi
+
 [ "$ng" = 0 ] && echo "準備完了" || { echo "上の NG を解消してください"; exit 1; }

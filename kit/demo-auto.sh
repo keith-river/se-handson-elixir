@@ -9,6 +9,12 @@ export KIT_DIR
 W="${1:-$HOME/se-handson-demo}"
 DEPS_CMD="${DEPS_CMD:-mix deps.get && mix deps.compile}"
 
+if [ -z "$(git config --get user.name)" ] || [ -z "$(git config --get user.email)" ]; then
+  echo "git の user.name / user.email が未設定です。先に次を実行してください："
+  echo '  git config --global user.name  "あなたの名前"'
+  echo '  git config --global user.email "you@example.com"'
+  exit 1
+fi
 if [ -e "$W" ]; then echo "$W は既にあります。別の場所を指定してください。"; exit 1; fi
 [ -n "${LOG_DIR:-}" ] && mkdir -p "$LOG_DIR"
 
