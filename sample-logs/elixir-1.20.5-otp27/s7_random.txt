@@ -1,0 +1,9 @@
+$ mix test test/bubble_sort_random_test.exs
+Running ExUnit with seed: 553956, max_cases: 4
+
+trials = 10000, failures = 0
+.
+Finished in 0.07 seconds (0.00s async, 0.07s sync)
+
+Result: 1 passed
+(終了コード: 0)

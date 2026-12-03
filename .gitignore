@@ -1,0 +1,7 @@
+# 手元で ハンズオンを実行したときの作業ディレクトリ
+se-handson/
+se-handson-demo/
+_build/
+deps/
+cover/
+.DS_Store

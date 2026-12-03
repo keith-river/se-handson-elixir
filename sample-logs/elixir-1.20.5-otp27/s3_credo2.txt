@@ -1,0 +1,15 @@
+$ mix credo
+Checking 2 source files ...
+
+  Refactoring opportunities                                                     
+┃ 
+┃ [F] ↘ Consider using `cond` instead of `if/else`.
+┃       lib/bubble_sort.ex:12:5 #(BubbleSort.loop)
+
+Please report incorrect results: https://github.com/rrrene/credo/issues
+
+Analysis took 0.05 seconds (0.00s to load, 0.05s running 104 checks on 2 files)
+6 mods/funs, found 1 refactoring opportunity.
+
+Use `mix credo explain` to explain issues, `mix credo --help` for options.
+(終了コード: 8)

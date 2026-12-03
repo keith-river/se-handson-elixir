@@ -1,0 +1,39 @@
+$ git diff
+diff --git a/lib/bubble_sort.ex b/lib/bubble_sort.ex
+index b03ef89..b3c14e5 100644
+--- a/lib/bubble_sort.ex
++++ b/lib/bubble_sort.ex
+@@ -1,9 +1,14 @@
+ defmodule BubbleSort do
++  @moduledoc """
++  バブルソート。
++  """
++
++  @spec sort([number()]) :: [number()]
+   def sort(list) do
+     loop(list, length(list))
+   end
+ 
+-  def loop(list, count) do
++  defp loop(list, count) do
+     if count == 0 do
+       list
+     else
+@@ -11,13 +16,13 @@ defmodule BubbleSort do
+     end
+   end
+ 
+-  def pass([a, b | rest]) when a < b do
++  defp pass([a, b | rest]) when a < b do
+     [b | pass([a | rest])]
+   end
+ 
+-  def pass([a, b | rest]) do
++  defp pass([a, b | rest]) do
+     [a | pass([b | rest])]
+   end
+ 
+-  def pass(other), do: other
++  defp pass(other), do: other
+ end
+(終了コード: 0)

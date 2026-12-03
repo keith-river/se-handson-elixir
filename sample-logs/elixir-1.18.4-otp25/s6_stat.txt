@@ -1,0 +1,4 @@
+$ git diff --stat
+ test/bubble_sort_test.exs | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+(終了コード: 0)

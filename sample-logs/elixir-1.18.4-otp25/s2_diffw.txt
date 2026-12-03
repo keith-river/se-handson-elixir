@@ -1,0 +1,17 @@
+$ git diff -w
+diff --git a/lib/bubble_sort.ex b/lib/bubble_sort.ex
+index 9f7ddce..b03ef89 100644
+--- a/lib/bubble_sort.ex
++++ b/lib/bubble_sort.ex
+@@ -14,8 +14,10 @@ end
+   def pass([a, b | rest]) when a < b do
+     [b | pass([a | rest])]
+   end
++
+   def pass([a, b | rest]) do
+     [a | pass([b | rest])]
+   end
++
+   def pass(other), do: other
+ end
+(終了コード: 0)

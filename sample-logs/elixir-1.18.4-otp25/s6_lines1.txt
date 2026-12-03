@@ -1,0 +1,38 @@
+$ mix run --no-start tools/covlines.exs BubbleSort lib/bubble_sort.ex
+Compiling 1 file (.ex)
+Generated se_handson app
+        -:   1:defmodule BubbleSort do
+        -:   2:  @moduledoc """
+        -:   3:  バブルソート。
+        -:   4:  """
+        -:   5:
+        -:   6:  @spec sort([number()]) :: [number()]
+        -:   7:  def sort(list) when not is_list(list) or length(list) < 2 do
+    #####:   8:    list
+        -:   9:  end
+        -:  10:
+        -:  11:  def sort(list) do
+        1:  12:    loop(list, length(list))
+        -:  13:  end
+        -:  14:
+        -:  15:  defp loop(list, count) do
+        6:  16:    if count == 0 do
+        1:  17:      list
+        -:  18:    else
+        5:  19:      loop(pass(list), count - 1)
+        -:  20:    end
+        -:  21:  end
+        -:  22:
+    #####:  23:  defp pass([a, b | rest]) when a > b do
+        -:  24:    [b | pass([a | rest])]
+        -:  25:  end
+        -:  26:
+       20:  27:  defp pass([a, b | rest]) do
+        -:  28:    [a | pass([b | rest])]
+        -:  29:  end
+        -:  30:
+        5:  31:  defp pass(other), do: other
+        -:  32:end
+
+Lines executed:75.00% of 8
+(終了コード: 0)

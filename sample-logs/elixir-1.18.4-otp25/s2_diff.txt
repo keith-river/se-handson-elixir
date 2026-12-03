@@ -1,0 +1,47 @@
+$ git diff
+diff --git a/lib/bubble_sort.ex b/lib/bubble_sort.ex
+index 9f7ddce..b03ef89 100644
+--- a/lib/bubble_sort.ex
++++ b/lib/bubble_sort.ex
+@@ -1,21 +1,23 @@
+ defmodule BubbleSort do
+-def sort(list) do
+-loop(list, length(list))
+-end
++  def sort(list) do
++    loop(list, length(list))
++  end
+ 
+-def loop(list, count) do
+-if count == 0 do
+-list
+-else
+-  loop(pass(list), count - 1)
+-end
+-end
++  def loop(list, count) do
++    if count == 0 do
++      list
++    else
++      loop(pass(list), count - 1)
++    end
++  end
+ 
+-def pass([a, b | rest]) when a < b do
+-[b | pass([a | rest])]
+-end
+-def pass([a, b | rest]) do
+-        [a | pass([b | rest])]
+-end
+-def pass(other), do: other
++  def pass([a, b | rest]) when a < b do
++    [b | pass([a | rest])]
++  end
++
++  def pass([a, b | rest]) do
++    [a | pass([b | rest])]
++  end
++
++  def pass(other), do: other
+ end
+(終了コード: 0)

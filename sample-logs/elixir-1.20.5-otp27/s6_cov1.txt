@@ -1,0 +1,24 @@
+$ mix test --cover
+Cover compiling modules ...
+Running ExUnit with seed: 814769, max_cases: 4
+
+.
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+
+Result: 1 passed
+
+Generating cover results ...
+
+| Percentage | Module     |
+|------------|------------|
+|     75.00% | BubbleSort |
+|------------|------------|
+|     75.00% | Total      |
+
+Coverage test failed, threshold not met:
+
+    Coverage:   75.00%
+    Threshold:  90.00%
+
+Generated HTML coverage results in "cover" directory
+(終了コード: 3)

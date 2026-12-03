@@ -1,0 +1,10 @@
+$ git branch -v
+* main               a00221a test: 分岐を網羅するテストを追加（行カバレッジ100%）
+  step1-draft        0e9e9c4 feat: バブルソート粗削り版
+  step2-format       759dc7c style: mix format を適用（整形のみ）
+  step3-lint         9c6933d refactor: credo の指摘に対応（@moduledoc、@spec、非公開関数化）
+  step4-test         23fe717 test: 最初のテストを追加（失敗する）
+  step5-fix          4aa8721 fix: 比較の向きを修正（降順→昇順）、リスト以外・短いリストを早期return
+  step6-coverage     a00221a test: 分岐を網羅するテストを追加（行カバレッジ100%）
+  step7-random-bench f7f6028 test: ランダムテストとベンチマークを追加
+(終了コード: 0)

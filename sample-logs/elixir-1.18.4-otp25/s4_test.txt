@@ -1,0 +1,20 @@
+$ mix test
+Compiling 1 file (.ex)
+Generated se_handson app
+Running ExUnit with seed: 231008, max_cases: 4
+
+
+
+  1) test 昇順にそろったリストは、そのまま変わらない (BubbleSortTest)
+     test/bubble_sort_test.exs:4
+     Assertion with == failed
+     code:  assert BubbleSort.sort(input) == expect
+     left:  [5, 4, 3, 2, 1]
+     right: [1, 2, 3, 4, 5]
+     stacktrace:
+       test/bubble_sort_test.exs:7: (test)
+
+
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+1 test, 1 failure
+(終了コード: 2)

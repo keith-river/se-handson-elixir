@@ -1,0 +1,27 @@
+$ mix test --trace --seed 0 --cover
+Cover compiling modules ...
+Running ExUnit with seed: 0, max_cases: 1
+
+
+BubbleSortTest [test/bubble_sort_test.exs]
+  * test sorted：昇順にそろったリストは、そのまま変わらない (0.00ms) [L#4]
+  * test reversed：逆順のリストが昇順になる (0.00ms) [L#8]
+  * test mixed：負数と重複を含むリストが昇順になる (0.00ms) [L#12]
+  * test one element：要素が1個 (0.00ms) [L#16]
+  * test empty：空のリスト (0.00ms) [L#20]
+  * test nil：リストでない値は、そのまま返る（落ちない） (0.00ms) [L#24]
+
+Finished in 0.01 seconds (0.00s async, 0.01s sync)
+
+Result: 6 passed
+
+Generating cover results ...
+
+| Percentage | Module     |
+|------------|------------|
+|    100.00% | BubbleSort |
+|------------|------------|
+|    100.00% | Total      |
+
+Generated HTML coverage results in "cover" directory
+(終了コード: 0)
