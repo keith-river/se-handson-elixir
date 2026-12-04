@@ -32,7 +32,7 @@ bash ~/se-handson-elixir/kit/check-env.sh      # 環境の点検（Hex と Credo
 ## 構成
 
 ```
-docs/             手順書（バブルソート版、ヒープソート版）
+docs/             手順書（バブルソート版、ヒープソート版）と、C 言語との対応表（c-vs-elixir.md）
 kit/bubble/       バブルソート版の配布物（step0〜step7）
 kit/heap/         ヒープソート版の配布物（step0〜step7）
 kit/check-env.sh  環境の点検
